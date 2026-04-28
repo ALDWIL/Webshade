@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { width: 280px; font-family: sans-serif; padding: 12px; background: #f9f9f9; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .clear-btn { font-size: 0.75em; color: #795548; cursor: pointer; text-decoration: underline; background: none; border: none; padding: 0; }
+    .clear-btn:hover { color: #d32f2f; }
+    .status-bar { display: flex; align-items: center; justify-content: center; padding: 8px; margin-bottom: 15px; border-radius: 6px; font-weight: bold; font-size: 0.85em; }
+    .active { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+    .active .dot { background-color: #4CAF50; box-shadow: 0 0 5px #4CAF50; }
+    .inactive { background: #efebe9; color: #5d4037; border: 1px solid #d7ccc8; }
+    .inactive .dot { background-color: #795548; }
+    .dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    label { font-weight: bold; font-size: 0.9em; display: block; margin-bottom: 4px; }
+    input, select, textarea, button { width: 100%; margin-bottom: 12px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; padding: 6px; }
+    #save { background: #2196F3; color: white; border: none; cursor: pointer; font-weight: bold; }
+    #save:hover { background: #1976D2; }
+    .logo-img { width: 30px; height: 30px; vertical-align: middle; margin-right: 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div>
+      <img src="WS_icon.png" class="logo-img">
+      <span style="font-weight: bold; font-size: 0.9em; color: #333;">Webshade</span>
+    </div>
+    <button id="clear-all" class="clear-btn">Clear All</button>
+  </div>
+
+  <div id="status" class="status-bar inactive">
+    <span class="dot"></span> Webshade: Inactive
+  </div>
+
+  <label>Keywords (comma separated):</label>
+  <input type="text" id="keywords" placeholder="spoilers, news">
+  
+  <label>Whitelist (one per line):</label>
+  <textarea id="whitelist" placeholder="google.com"></textarea>
+
+  <label>Blocking Mode:</label>
+  <select id="mode">
+    <option value="text-block">Tier 1: Block Text Only</option>
+    <option value="blur-passage">Tier 2: Blur Passages</option>
+    <option value="blur-page">Tier 3: Blur Entire Page</option>
+  </select>
+
+  <button id="save">Save & Apply</button>
+  <script src="popup.js"></script>
+</body>
+</html>
